@@ -13,7 +13,7 @@ export async function getTodaysPrompt(req: Request, res: Response) {
       const header = req.headers.authorization || '';
       const token = header.startsWith('Bearer ') ? header.slice(7) : undefined;
       if (token) {
-        const { verifyAccessToken } = await import('../utils/jwt');
+        const { verifyAccessToken } = await import('../utils/jwt.js');
         const payload = verifyAccessToken(token);
         userId = payload.sub || payload.id;
       }

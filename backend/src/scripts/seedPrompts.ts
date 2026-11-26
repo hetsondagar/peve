@@ -324,7 +324,7 @@ export async function seedPrompts() {
 
 // Run seeding if this file is executed directly
 if (require.main === module) {
-  import('../index').then(() => {
+  import('../index.js').then(() => {
     seedPrompts()
       .then(() => process.exit(0))
       .catch(() => process.exit(1));

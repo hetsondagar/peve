@@ -283,7 +283,7 @@ async function start() {
   // Initialize Socket.IO (lazy load)
   console.log('🔌 Initializing Socket.IO...');
   const { Server: SocketIOServer } = await import('socket.io');
-  const { registerSocketHandlers } = await import('./sockets');
+  const { registerSocketHandlers } = await import('./sockets/index.js');
   
   const io = new SocketIOServer(server, {
     cors: { origin: CORS_ORIGINS, credentials: true },
@@ -347,5 +347,3 @@ start().catch((err) => {
   console.error('Failed to start server:', err);
   process.exit(1);
 });
-
-
